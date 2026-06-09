@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U.Phone Wit – U.Phone</title>
+  <link rel="stylesheet" href="https://use.typekit.net/abu0jao.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="over-ons.html" class="nav-link">Over Ons</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="webshop.html" class="nav-link active">Shop</a>
+    </div>
+    <a href="index.html" class="nav-logo">
+      <img src="images/PRIMLOGO.svg" alt="U.Phone" />
+    </a>
+    <div class="nav-right">
+      <a href="winkelwagen.html" class="nav-cart">Winkelwagen</a>
+    </div>
+  </nav>
+
+  <section class="product-page">
+    <div class="product-images">
+      <div class="product-main-image">
+        <img src="images/U_PHONEWITENKEL.png" alt="U.Phone Wit" id="mainImage" />
+      </div>
+      <div class="product-thumbnails">
+        <button class="thumb active" onclick="switchImage(this, 'images/U_PHONE_WIT.png')">
+          <img src="images/U_PHONEWITENKEL.png" alt="U.Phone wit" />
+        </button>
+        <button class="thumb" onclick="switchImage(this, 'images/U_PHONE_ZWART.png')">
+          <img src="images/U_PHONE_ZWART.png" alt="U.Phone zwart" />
+        </button>
+      </div>
+    </div>
+
+    <div class="product-info">
+      <h1>U.Phone</h1>
+      <p class="product-variant-label"><strong>Wit</strong></p>
+      <p class="product-desc">Een smartphone die je tijd respecteert. Voorzien van alle essentiële apps voor bankieren en navigeren, maar zonder de ruis van sociale media. Modulair gebouwd om een leven lang mee te gaan.</p>
+
+      <p class="specs-title"><strong>Specificaties</strong></p>
+      <ul class="specs-list">
+        <li>Batterijduur: tot 3 dagen (omdat je minder scrollt!)</li>
+        <li>100% herstelbaar design</li>
+        <li>NFC voor veilig betalen</li>
+        <li>5G connectiviteit</li>
+      </ul>
+
+      <p class="product-price">€399</p>
+      <button class="btn btn-primary btn-add" onclick="addToCart()">Voeg toe aan winkelmand</button>
+    </div>
+  </section>
+
+  <a href="webshop.html" class="btn-back">Terug naar webshop</a>
+
+  <footer class="footer">
+    <div class="wave-divider wave-to-footer"></div>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="images/PRIMLOGO.svg" alt="U.Phone" />
+      </div>
+      <div class="footer-nav">
+        <h4>Navigatie</h4>
+        <a href="over-ons.html">Over Ons</a>
+        <a href="contact.html">Contact</a>
+        <a href="webshop.html">Shop</a>
+      </div>
+      <div class="footer-nav">
+        <h4>Support</h4>
+        <a href="#">Veelgestelde vragen</a>
+        <a href="#">Verzending &amp; Retour</a>
+      </div>
+      <div class="footer-nav">
+        <h4>Contacteer ons</h4>
+        <a href="mailto:info@uphone.com">info@uphone.com</a>
+        <a href="tel:+3247408 0711">+32 474 08 07 11</a>
+      </div>
+      <div class="footer-hand">
+        <img src="images/U_PHONE_WIT.png" alt="U.Phone" />
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 U.Phone – Met zorg ontworpen in België. Leg je telefoon nu maar weg en geniet van je dag. &nbsp;·&nbsp;
+      <a href="#">Privacybeleid</a> &nbsp;·&nbsp; <a href="#">Algemene Voorwaarden</a>
+    </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchImage(btn, src) {
+      document.getElementById('mainImage').src = src;
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function addToCart() {
+      window.location.href = 'winkelwagen.html';
+    }
+  </script>
+</body>
+</html>

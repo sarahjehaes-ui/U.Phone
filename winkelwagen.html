@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winkelwagen – U.Phone</title>
+  <link rel="stylesheet" href="https://use.typekit.net/abu0jao.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="over-ons.html" class="nav-link">Over Ons</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="webshop.html" class="nav-link">Shop</a>
+    </div>
+    <a href="index.html" class="nav-logo">
+      <img src="images/PRIMLOGO.svg" alt="U.Phone" />
+    </a>
+    <div class="nav-right">
+      <a href="winkelwagen.html" class="nav-cart active">Winkelwagen</a>
+    </div>
+  </nav>
+
+  <section class="cart-page">
+    <div class="cart-items">
+      <h1>Je winkelwagen</h1>
+      <div class="cart-item">
+        <img src="images/U_PHONEWITENKEL.png" alt="U.Phone Wit" />
+        <div class="cart-item-info">
+          <h3>U.Phone Wit</h3>
+        </div>
+        <div class="cart-qty">
+          <button onclick="changeQty(-1)">−</button>
+          <span id="qty">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+        <span class="cart-item-price" id="itemPrice">€399</span>
+        <button class="cart-remove" onclick="removeItem()">✕</button>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <h2>Totaal</h2>
+      <div class="cart-summary-lines">
+        <div class="summary-line">
+          <span>U.Phone Wit</span>
+          <span id="summaryPrice">€399</span>
+        </div>
+      </div>
+      <div class="summary-totals">
+        <div class="summary-line">
+          <span>Subtotaal</span>
+          <span id="subtotal">€399</span>
+        </div>
+        <div class="summary-line">
+          <span>Verzendkosten</span>
+          <span>Gratis</span>
+        </div>
+        <div class="summary-line summary-grand">
+          <span>Totaal (incl. BTW)</span>
+          <span id="grandTotal">€399</span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-checkout">Afrekenen</button>
+    </div>
+  </section>
+
+  <a href="webshop.html" class="btn-back">Terug naar webshop</a>
+
+  <footer class="footer">
+    <div class="wave-divider wave-to-footer"></div>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="images/PRIMLOGO.svg" alt="U.Phone" />
+      </div>
+      <div class="footer-nav">
+        <h4>Navigatie</h4>
+        <a href="over-ons.html">Over Ons</a>
+        <a href="contact.html">Contact</a>
+        <a href="webshop.html">Shop</a>
+      </div>
+      <div class="footer-nav">
+        <h4>Support</h4>
+        <a href="#">Veelgestelde vragen</a>
+        <a href="#">Verzending &amp; Retour</a>
+      </div>
+      <div class="footer-nav">
+        <h4>Contacteer ons</h4>
+        <a href="mailto:info@uphone.com">info@uphone.com</a>
+        <a href="tel:+3247408 0711">+32 474 08 07 11</a>
+      </div>
+      <div class="footer-hand">
+        <img src="images/U_PHONE_WIT.png" alt="U.Phone" />
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 U.Phone – Met zorg ontworpen in België. Leg je telefoon nu maar weg en geniet van je dag. &nbsp;·&nbsp;
+      <a href="#">Privacybeleid</a> &nbsp;·&nbsp; <a href="#">Algemene Voorwaarden</a>
+    </div>
+    </div>
+  </footer>
+
+  <script>
+    let qty = 1;
+    const unitPrice = 399;
+    function changeQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById('qty').textContent = qty;
+      const total = qty * unitPrice;
+      document.getElementById('itemPrice').textContent = '€' + total;
+      document.getElementById('summaryPrice').textContent = '€' + total;
+      document.getElementById('subtotal').textContent = '€' + total;
+      document.getElementById('grandTotal').textContent = '€' + total;
+    }
+    function removeItem() {
+      document.querySelector('.cart-item').remove();
+      document.getElementById('summaryPrice').textContent = '€0';
+      document.getElementById('subtotal').textContent = '€0';
+      document.getElementById('grandTotal').textContent = '€0';
+    }
+  </script>
+</body>
+</html>
